@@ -1,6 +1,7 @@
 local player = require("./lib/player.luau")
 local cover = require("./lib/cover.luau")
 local lyrics = require("./lib/lyrics.luau")
+local companion = require("./lib/companion.luau")
 
 noctalia.setUpdateInterval(250)
 
@@ -19,6 +20,14 @@ local function startLyrics(track, sig)
   end, function(res)
     if res.status == "found" then
       local l = res.lyrics
+
+      local extras = { translations = {}, romajiCount = 0 }
+      if l.synced and not l.instrumental then
+        extras = companion.load(track, l.lines)
+        noctalia.log(companion.describe(track, extras))
+        noctalia.log(companion.pathHint(track))
+      end
+
       noctalia.state.set("melora.lyrics", {
         sig = sig,
         status = "found",
@@ -26,7 +35,11 @@ local function startLyrics(track, sig)
         synced = l.synced,
         instrumental = l.instrumental,
         lines = l.lines,
+        romaji = extras.romaji,
+        romajiSource = extras.romajiSource,
+        translations = extras.translations,
       })
+
       local kind = "plain"
       if l.synced then
         kind = "synced"
