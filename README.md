@@ -56,19 +56,26 @@ windowrule = match:class ^(dev\.faizudi\.melora)$, center on
 bind = SUPER, M, exec, $HOME/.local/bin/melora-standalone --toggle
 ```
 
-### Waybar Integration (Optional)
+If you use a **Lua-based Hyprland config** (such as `dots-hyprland` / `end4`), see [`standalone/hyprland.lua.example`](standalone/hyprland.lua.example) instead.
 
-If you use **Waybar**, you can display the active track on your bar and toggle the Melora floating widget on click:
+### Bar Integration (Optional)
 
-1. Add `"custom/melora"` to `modules-left`, `modules-center`, or `modules-right` in `~/.config/waybar/config.jsonc`.
-2. Copy the `"custom/melora"` block from [`standalone/waybar.jsonc.example`](standalone/waybar.jsonc.example) into `~/.config/waybar/config.jsonc` (left-click toggles Melora, right-click toggles play/pause, scroll switches tracks).
-3. *(Optional)* Copy the styles from [`standalone/waybar.css.example`](standalone/waybar.css.example) into `~/.config/waybar/style.css`.
-4. Reload Waybar (`killall waybar && waybar &` or your compositor reload keybind).
+- **Waybar:**
+  1. Add `"custom/melora"` to `modules-left`, `modules-center`, or `modules-right` in `~/.config/waybar/config.jsonc`.
+  2. Copy the `"custom/melora"` block from [`standalone/waybar.jsonc.example`](standalone/waybar.jsonc.example) into `~/.config/waybar/config.jsonc` (left-click toggles Melora, right-click toggles play/pause, scroll switches tracks).
+  3. *(Optional)* Copy the styles from [`standalone/waybar.css.example`](standalone/waybar.css.example) into `~/.config/waybar/style.css`.
+  4. Reload Waybar (`killall waybar && waybar &` or your compositor reload keybind).
+- **Quickshell (e.g., `dots-hyprland` / `end4`):**
+  - See [`standalone/quickshell.qml.example`](standalone/quickshell.qml.example) for a drop-in QML bar widget (`playerctl -F` track display, left-click to toggle Melora, right-click play/pause, scroll prev/next).
 
 ### Usage (Standalone)
 
 - `melora-standalone --toggle` — Show/hide the floating widget (single-instance).
+- `melora-standalone --show` — Show the floating widget.
 - `melora-standalone --player spotify` — Target a specific MPRIS player.
+- `melora-standalone --quit` — Quit the running Melora instance.
+- `melora-standalone --help` — Print CLI usage and options.
+- `./install.sh --uninstall` (inside `standalone/`) — Remove the installed symlink and desktop entry.
 - `Space` — Toggle Play/Pause (when on Player/Lyrics tabs).
 - `Esc` — Hide the widget.
 - Config & state are stored in `~/.config/melora/` and cached covers/translations in `~/.cache/melora/`.
@@ -134,8 +141,10 @@ melora/
 │   ├── melora-standalone         Executable launcher
 │   ├── install.sh                Arch Linux / Hyprland installer
 │   ├── hyprland.conf.example     Sample Hyprland windowrule & keybind
+│   ├── hyprland.lua.example      Sample Lua Hyprland config (dots-hyprland / end4)
 │   ├── waybar.jsonc.example      Optional Waybar custom module config
 │   ├── waybar.css.example        Optional Waybar module styling
+│   ├── quickshell.qml.example    Optional Quickshell bar widget example
 │   └── melora.desktop            XDG desktop entry
 └── melora/                       Noctalia Shell plugin package (id: faizudi/melora)
     ├── plugin.toml               Manifest, entries, and user settings

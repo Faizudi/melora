@@ -5,6 +5,12 @@ REPO_STANDALONE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BIN_DIR="${HOME}/.local/bin"
 APP_DIR="${HOME}/.local/share/applications"
 
+if [ "${1:-}" = "--uninstall" ]; then
+  rm -f "${BIN_DIR}/melora-standalone" "${APP_DIR}/dev.faizudi.melora.desktop"
+  echo "Uninstalled Melora Standalone from ${BIN_DIR} and ${APP_DIR}."
+  exit 0
+fi
+
 echo "==> Checking dependencies for Arch Linux + Hyprland..."
 missing=()
 for cmd in python3 playerctl; do

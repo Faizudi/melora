@@ -1,0 +1,66 @@
+// Melora Standalone — Optional Quickshell bar widget example
+// Displays current track via playerctl; left-click toggles Melora,
+// right-click toggles play/pause, wheel scrolls next/previous.
+
+import QtQuick
+import Quickshell
+import Quickshell.Io
+
+Item {
+    id: root
+    implicitWidth: label.implicitWidth + 20
+    implicitHeight: 28
+    visible: trackText !== ""
+
+    property string trackText: ""
+
+    Process {
+        id: mprisProc
+        command: ["playerctl", "-F", "metadata", "--format", "{{artist}} - {{title}}"]
+        running: true
+        stdout: SplitParser {
+            onRead: data => {
+                root.trackText = data.trim()
+            }
+        }
+        onExited: root.trackText = ""
+    }
+
+    Rectangle {
+        anchors.fill: parent
+        radius: 10
+        color: mouseArea.containsMouse ? Qt.rgba(1, 1, 1, 0.12) : Qt.rgba(1, 1, 1, 0.06)
+
+        Text {
+            id: label
+            anchors.centerIn: parent
+            text: "  " + root.trackText
+            color: "#eef1f6"
+            font.pixelSize: 12
+            elide: Text.ElideRight
+            maximumLineCount: 1
+            width: Math.min(implicitWidth, 260)
+        }
+    }
+
+    MouseArea {
+        id: mouseArea
+        anchors.fill: parent
+        hoverEnabled: true
+        acceptedButtons: Qt.LeftButton | Qt.RightButton
+        onClicked: mouse => {
+            if (mouse.button === Qt.LeftButton) {
+                Quickshell.execDetached(["sh", "-c", "$HOME/.local/bin/melora-standalone --toggle"])
+            } else if (mouse.button === Qt.RightButton) {
+                Quickshell.execDetached(["playerctl", "play-pause"])
+            }
+        }
+        onWheel: wheel => {
+            if (wheel.angleDelta.y > 0) {
+                Quickshell.execDetached(["playerctl", "next"])
+            } else if (wheel.angleDelta.y < 0) {
+                Quickshell.execDetached(["playerctl", "previous"])
+            }
+        }
+    }
+}

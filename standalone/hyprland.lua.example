@@ -1,0 +1,14 @@
+-- Melora Standalone — Lua-based Hyprland config example (dots-hyprland / end4)
+-- Add this to your hyprland.lua or custom/*.lua
+
+hl.window_rule({
+  match = { class = "^(dev\\.faizudi\\.melora)$" },
+  float = true,
+  size = "460 620",
+  center = true,
+})
+
+-- Toggle Melora with Super + M
+hl.bind("SUPER+M", hl.dsp.exec_cmd("$HOME/.local/bin/melora-standalone --toggle"), {
+  description = "Melora: Toggle",
+})
