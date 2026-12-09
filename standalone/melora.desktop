@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Melora
+Comment=Music player and synced lyrics floating widget
+Exec=melora-standalone --toggle
+Icon=audio-x-generic
+Terminal=false
+Categories=AudioVideo;Audio;Player;
+StartupWMClass=dev.faizudi.melora

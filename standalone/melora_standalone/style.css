@@ -1,0 +1,162 @@
+window.melora-window {
+  background-color: rgba(20, 22, 28, 0.94);
+  color: #eef1f6;
+  border-radius: 18px;
+}
+
+.melora-header {
+  padding: 10px 14px 6px 14px;
+}
+
+.melora-tab-bar {
+  background-color: rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  padding: 4px;
+}
+
+.melora-tab {
+  border-radius: 9px;
+  padding: 4px 14px;
+  font-weight: 600;
+  font-size: 13px;
+  color: rgba(238, 241, 246, 0.72);
+  background: transparent;
+  border: none;
+}
+
+.melora-tab.active {
+  background-color: #7aa2f7;
+  color: #10131a;
+}
+
+.melora-cover-frame {
+  background-color: rgba(255, 255, 255, 0.06);
+  border-radius: 18px;
+  padding: 5px;
+}
+
+.melora-cover-empty {
+  background-color: rgba(255, 255, 255, 0.07);
+  border-radius: 14px;
+  min-width: 192px;
+  min-height: 192px;
+}
+
+.melora-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: #f4f6fb;
+}
+
+.melora-artist {
+  font-size: 13px;
+  color: rgba(238, 241, 246, 0.72);
+}
+
+.melora-badge {
+  background-color: rgba(122, 162, 247, 0.16);
+  color: #9ece6a;
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.melora-badge.paused {
+  color: rgba(238, 241, 246, 0.65);
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.melora-preview-card {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 10px 14px;
+}
+
+.melora-preview-main {
+  font-weight: 700;
+  font-size: 14px;
+  color: #7aa2f7;
+}
+
+.melora-preview-sub {
+  font-size: 12px;
+  color: rgba(238, 241, 246, 0.68);
+}
+
+.melora-time {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: rgba(238, 241, 246, 0.62);
+}
+
+.melora-play-btn {
+  background-color: #7aa2f7;
+  color: #10131a;
+  border-radius: 999px;
+  min-width: 44px;
+  min-height: 44px;
+  border: none;
+}
+
+.melora-ctrl-btn {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #eef1f6;
+  border-radius: 999px;
+  min-width: 36px;
+  min-height: 36px;
+  border: none;
+}
+
+.melora-chip {
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 12px;
+  background-color: rgba(255, 255, 255, 0.07);
+  color: rgba(238, 241, 246, 0.72);
+  border: none;
+}
+
+.melora-chip.active {
+  background-color: rgba(122, 162, 247, 0.25);
+  color: #a9c4ff;
+}
+
+.melora-lyric-row {
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: transparent;
+  border: none;
+}
+
+.melora-lyric-row:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.melora-lyric-row.active {
+  background-color: rgba(122, 162, 247, 0.14);
+}
+
+.melora-lyric-text {
+  color: rgba(238, 241, 246, 0.55);
+}
+
+.melora-lyric-row.active .melora-lyric-text {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.melora-lyric-sub {
+  font-size: 12px;
+  color: rgba(238, 241, 246, 0.5);
+}
+
+.melora-lyric-row.active .melora-lyric-sub {
+  color: rgba(169, 196, 255, 0.9);
+}
+
+.melora-mini-bar {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 8px 12px;
+}

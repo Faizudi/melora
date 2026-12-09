@@ -1,0 +1,10 @@
+# Melora Standalone — Hyprland configuration snippet
+# Add this to ~/.config/hypr/hyprland.conf
+
+# Float and center the Melora widget
+windowrule = match:class ^(dev\.faizudi\.melora)$, float on
+windowrule = match:class ^(dev\.faizudi\.melora)$, size 460 620
+windowrule = match:class ^(dev\.faizudi\.melora)$, center on
+
+# Toggle Melora with Super + M
+bind = SUPER, M, exec, melora-standalone --toggle
