@@ -2,7 +2,7 @@ local player = require("./lib/player.luau")
 local cover = require("./lib/cover.luau")
 local lyrics = require("./lib/lyrics.luau")
 
-noctalia.setUpdateInterval(500)
+noctalia.setUpdateInterval(250)
 
 -- Wait until the track has been stable for a moment before querying lyrics,
 -- so skipping through many tracks does not fire a request for each one.
@@ -10,6 +10,7 @@ local LYRICS_DEBOUNCE_MS = 400
 
 local lastSig = nil
 local lastStatus = nil
+local lastPosMs = nil
 local pending = nil -- { track, sig, since } waiting for the debounce
 
 local function startLyrics(track, sig)
@@ -47,11 +48,13 @@ function update()
     if lastSig ~= "none" then
       lastSig = "none"
       lastStatus = nil
+      lastPosMs = nil
       pending = nil
       noctalia.state.set("melora.track", { active = false })
       noctalia.state.set("melora.status", "Stopped")
       noctalia.state.set("melora.cover", { sig = "none", path = "" })
       noctalia.state.set("melora.lyrics", { sig = "none", status = "none" })
+      noctalia.state.set("melora.position", 0)
       noctalia.log("melora: no active player")
     end
     return
@@ -89,5 +92,12 @@ function update()
     lastStatus = raw.status
     noctalia.state.set("melora.status", raw.status)
     noctalia.log("melora: status -> " .. tostring(raw.status))
+  end
+
+  -- Position changed (drives live panel updates via state.watch)
+  local posMs = math.floor(raw.positionMs or 0)
+  if posMs ~= lastPosMs then
+    lastPosMs = posMs
+    noctalia.state.set("melora.position", posMs)
   end
 end
