@@ -5,8 +5,7 @@ import gi
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
-gi.require_version("GdkPixbuf", "2.0")
-from gi.repository import Adw, Gdk, GdkPixbuf, Gio, GLib, Gtk, Pango  # noqa: E402
+from gi.repository import Adw, Gdk, Gio, GLib, Gtk, Pango  # noqa: E402
 
 from . import APP_ID, format_util, player as mpris, sync
 from .config import Config, ViewState
@@ -422,8 +421,7 @@ class MeloraWindow(Adw.ApplicationWindow):
             self._last_cover_path = cover_path
             if cover_path and Path(cover_path).is_file():
                 try:
-                    pixbuf = GdkPixbuf.Pixbuf.new_from_file_at_scale(cover_path, 384, 384, True)
-                    tex = Gdk.Texture.new_for_pixbuf(pixbuf)
+                    tex = Gdk.Texture.new_from_filename(cover_path)
                     self.cover_picture.set_paintable(tex)
                     self.cover_stack.set_visible_child_name("img")
                 except GLib.Error:
