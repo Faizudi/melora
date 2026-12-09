@@ -2,7 +2,8 @@ local sync = require("../lib/sync.luau")
 
 local M = {}
 
-local WIDTH = 356
+local WIDTH = 332
+local CARD_WIDTH = 356
 local MAIN_ALPHA = { 0.65, 0.42, 0.25 }
 local SUB_ALPHA = { 0.5, 0.32, 0.2 }
 local LANG_ORDER = { "id", "en" }
@@ -171,7 +172,7 @@ local function entryView(entry, opts)
       text = content,
       maxWidth = WIDTH,
       textAlign = "center",
-      maxLines = 2,
+      maxLines = 3,
     }
 
     if i == 1 then
@@ -179,7 +180,7 @@ local function entryView(entry, opts)
         props.fontSize = activeSize
         props.fontWeight = "bold"
         props.color = "primary"
-        props.maxLines = 3
+        props.maxLines = 4
       else
         props.fontSize = dimSize
         props.color = "on_surface/" .. tostring(alphaFor(MAIN_ALPHA, distance))
@@ -187,7 +188,7 @@ local function entryView(entry, opts)
     else
       if active then
         props.fontSize = subActiveSize
-        props.color = "on_surface/0.85"
+        props.color = "on_surface/0.9"
       else
         props.fontSize = subDimSize
         props.color = "on_surface/" .. tostring(alphaFor(SUB_ALPHA, distance))
@@ -200,14 +201,15 @@ local function entryView(entry, opts)
   if active then
     return ui.column({
       key = "line-" .. entry.index,
-      gap = 3,
-      padding = 10,
-      radius = 12,
-      fill = "primary/0.12",
+      width = CARD_WIDTH,
+      gap = 4,
+      padding = 14,
+      radius = 14,
+      fill = "primary/0.14",
       align = "center",
     }, labels)
   end
-  return ui.column({ key = "line-" .. entry.index, gap = 2, padding = 4, align = "center" }, labels)
+  return ui.column({ key = "line-" .. entry.index, width = CARD_WIDTH, gap = 3, padding = 6, align = "center" }, labels)
 end
 
 -- Synced lyrics: full scrollable list that smoothly reveals the active line.
@@ -226,8 +228,8 @@ function M.synced(lines, activeIndex, opts)
     reveal = "line-" .. tostring(activeIndex)
   end
 
-  return ui.scroll({ flexGrow = 1, padding = 12, revealKey = reveal }, {
-    ui.column({ gap = 10, align = "center", padding = 4 }, rows),
+  return ui.scroll({ flexGrow = 1, padding = 10, revealKey = reveal }, {
+    ui.column({ gap = 14, align = "center", padding = 8 }, rows),
   })
 end
 

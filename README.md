@@ -1,28 +1,31 @@
 # Melora
 
-Music player and synced lyrics for [Noctalia Shell](https://noctalia.dev) v5, written in Luau.
+Music player and time-synced lyrics plugin for [Noctalia Shell](https://noctalia.dev) v5, written in Luau.
 
-Melora is a native Noctalia plugin for Linux desktops (developed on CachyOS + Hyprland). It reads the active MPRIS player through Noctalia's own plugin API, shows a player panel that follows your theme, and displays time-synced lyrics with optional romaji and translation views.
-
-> **Status: work in progress** (day 10 of a 14-day build). Items marked `[x]` work today; the rest are planned. See [docs/PLAN.md](docs/PLAN.md).
+Melora integrates with any MPRIS-compatible media player through Noctalia's native plugin API, offering a customizable bar widget, a unified Player & Lyrics panel that follows your Noctalia theme, and synced lyrics with automatic romaji and translation support.
 
 ## Features
 
-- [x] Track info from any MPRIS player (title, artist, album, cover art, length, position, status)
-- [x] Bar widget with play/pause state and "Artist - Title"
-- [x] Player panel: cover art, progress bar, status (follows the Noctalia theme)
-- [x] Playback controls: previous, play/pause, next
-- [ ] Synced lyrics (`.lrc`) with the current line highlighted, previous and next lines visible
-- [ ] Lyric sources: local `.lrc` files and [LRCLIB](https://lrclib.net)
-- [ ] Romaji and translation (English / Indonesian) views for Japanese songs
-- [ ] View modes: original, romaji, translation, or a combination
-- [ ] User settings and local caching
+- **MPRIS Integration:** Detects track title, artist, album, cover art, duration, playback position, and status from any MPRIS player (Spotify, YouTube Music, mpv, Firefox, Strawberry, etc.).
+- **Customizable Bar Widget:**
+  - **Cover styles:** Spinning vinyl album art, square album art, or play/pause status icon.
+  - **Text modes:** Artist & title, song title only, artist/band name only, live active lyric line, or cover/icon only.
+- **Unified Player & Lyrics Panel:**
+  - **Player view:** High-resolution framed album art, live synced lyric preview card, progress bar, playback controls (`Previous`, `Play/Pause`, `Next`), and player status badge.
+  - **Lyrics view:** Smooth auto-scrolling synced lyrics (`ui.scroll` + `revealKey`), active line highlight, compact mini-player bar with transport controls, and plain scrollable fallback for unsynced lyrics.
+- **Lyric Sources:** Local `.lrc` sidecar files and online lookup via [LRCLIB](https://lrclib.net), with configurable source priority.
+- **Romaji & Translation:**
+  - Supports `.romaji.lrc`, `.id.lrc`, and `.en.lrc` sidecar files, plus automatic kana-to-romaji conversion.
+  - Automatic online translation (Indonesian / English) with local disk caching.
+  - Toggleable **Original**, **Romaji**, and **Translation** layers with persisted view preferences (`state.json`).
+- **High-Quality Cover Art:** Automatically upgrades low-resolution thumbnail URLs and fetches 600×600 square album artwork when browser players expose temporary or missing art.
+- **Localized Settings:** Configurable timing offset, active lyric font size, preferred translation language, bar widget appearance, and lyric source order (English and Indonesian UI translations included).
 
 ## Requirements
 
-- [Noctalia](https://noctalia.dev) **v5.5.0 or newer** (Melora uses plugin API level 51)
+- [Noctalia](https://noctalia.dev) **v5.5.0 or newer** (uses plugin API level 52)
 - A Wayland compositor supported by Noctalia (developed on Hyprland)
-- An MPRIS-compatible media player (Spotify, mpv, Firefox, YouTube Music, ...)
+- An MPRIS-compatible media player
 
 ## Installation
 
@@ -33,9 +36,9 @@ noctalia msg plugins source add melora git https://github.com/faizudi/melora.git
 noctalia msg plugins enable faizudi/melora
 ```
 
-Enabling a plugin does not place its widget on the bar. Open **Settings -> Bar -> Add widget** and add **Melora**.
+Enabling a plugin does not place its widget on the bar automatically. Open **Settings → Bar → Add widget** and add **Melora**.
 
-### From a local checkout (development)
+### From a Local Checkout (Development)
 
 ```bash
 git clone https://github.com/faizudi/melora.git ~/dev/melora
@@ -43,65 +46,68 @@ noctalia msg plugins source add melora-dev path ~/dev/melora
 noctalia msg plugins enable faizudi/melora
 ```
 
-Edits to `.luau` files hot-reload. Changes to `plugin.toml` need `noctalia msg plugins disable faizudi/melora` followed by `enable`.
+Edits to `.luau` files hot-reload automatically. Changes to `plugin.toml` require reloading the plugin:
+
+```bash
+noctalia msg plugins disable faizudi/melora && noctalia msg plugins enable faizudi/melora
+```
 
 ## Usage
 
-- Click the Melora bar widget to open or close the player panel.
-- From a terminal or a compositor keybind:
+- **Open Player & Lyrics:** Click the Melora bar widget to open the unified panel, then switch between **Player** and **Lyrics** using the top tab bar.
+- **Optional Keybind / CLI:** You can still toggle the panel directly from a terminal or compositor keybind:
 
   ```bash
   noctalia msg panel-toggle faizudi/melora:player
   ```
 
-- Playback control uses Noctalia's media IPC (`noctalia msg media toggle|next|previous`).
+- **Playback Controls:** Uses Noctalia's media IPC (`noctalia msg media toggle|next|previous`).
 
-## Repository layout
+## Repository Layout
 
+```text
+melora/
+├── catalog.toml              Plugin index for source repositories
+├── docs/                     Architecture plan and Noctalia API notes
+├── tests/                    Pure-Luau unit test suite (luau)
+└── melora/                   Plugin package (id: faizudi/melora)
+    ├── plugin.toml           Manifest, entries, and user settings
+    ├── service.luau          MPRIS tracking, lyrics, translation, and cover pipeline
+    ├── widget.luau           Configurable bar widget (vinyl/square/icon + text modes)
+    ├── panel.luau            Unified Player & Lyrics panel
+    ├── lyrics_panel.luau     Standalone lyrics panel entry
+    ├── lib/                  Pure-Luau logic, providers, cache, and config modules
+    ├── ui/                   Reusable UI components (controls, synced/plain lyrics)
+    └── translations/         English (en.json) and Indonesian (id.json) locales
 ```
-melora/                  repository root
-├── catalog.toml         plugin index for source repositories
-├── docs/                plan, API notes, install and usage guides
-├── tests/               pure-Luau unit tests
-└── melora/              the plugin (id: faizudi/melora)
-    ├── plugin.toml
-    ├── service.luau     track detection, lyrics pipeline, caching
-    ├── widget.luau      bar widget
-    ├── panel.luau       player and lyrics panel
-    ├── lib/             modules (format, player, ...)
-    └── translations/
-```
 
-## Development
+## Development & Testing
 
 ```bash
-# lint the plugin manifest and scripts
+# Run pure-Luau unit tests
+bash tests/run.sh
+
+# Lint the plugin manifest and scripts
 noctalia plugins lint .
 
-# follow Noctalia's log (noctalia.log() output from plugins appears here)
+# Follow Noctalia plugin logs
 tail -f ~/.cache/noctalia/noctalia.log
-
-# optional: type stubs for luau-lsp
-curl -O https://raw.githubusercontent.com/noctalia-dev/official-plugins/main/noctalia.d.luau
 ```
 
-Plugin entries run in isolated Luau VMs. The service entry detects track changes and publishes data through `noctalia.state`; the widget and panel read it, and read the playback position directly from `noctalia.mediaPlayer()`.
+## Known Limitations
 
-## Known limitations
-
-- `noctalia.mediaPlayer()` is read-only. Previous / play / pause / next go through `noctalia msg media`. There is no seek command in Noctalia's media IPC, so the progress bar is display-only for now.
-- Web-based players (for example YouTube Music) do not expose a file path, so local `.lrc` lookup only works for local players. Online lyric lookup covers the rest.
-- Noctalia plugins run as trusted, unsandboxed scripts. Read the code before enabling any plugin.
+- `noctalia.mediaPlayer()` is read-only; playback controls go through `noctalia msg media`. Because Noctalia's media IPC does not expose a seek command, the progress bar is display-only.
+- Web-based players (such as YouTube Music) do not expose a local file path, so local `.lrc` lookup applies only to local players; online LRCLIB lookup and automatic translation cover web players.
 
 ## Roadmap
 
-| Days | Focus |
-|---|---|
-| 1-3 | Environment, API verification, plugin skeleton (done) |
-| 4-6 | Player data layer, player panel, playback controls |
-| 7-10 | LRC parser and sync, lyric providers, lyrics view, romaji and translation |
-| 11-12 | Settings and caching |
-| 13-14 | Testing, bug fixes, documentation, release |
+| Days | Focus | Status |
+|---|---|---|
+| 1–3 | Environment, API verification, plugin skeleton | Done |
+| 4–6 | Player data layer, player panel, playback controls | Done |
+| 7–10 | LRC parser & sync, lyric providers, lyrics view, romaji & translation | Done |
+| 11–12 | Settings, translations, and local caching | Done |
+| 13–14 | Unified UI polish, HQ covers, bar widget modes, testing & docs | Done |
 
 ## License
 
@@ -109,4 +115,4 @@ Plugin entries run in isolated Luau VMs. The service entry detects track changes
 
 ## Acknowledgements
 
-Built on the [Noctalia plugin API](https://docs.noctalia.dev/noctalia/plugins/development/). Lyric data is planned to come from local files and [LRCLIB](https://lrclib.net).
+Built on the [Noctalia Plugin API](https://docs.noctalia.dev/noctalia/plugins/development/). Lyrics are fetched from local `.lrc` files and [LRCLIB](https://lrclib.net).
