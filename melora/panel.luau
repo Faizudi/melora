@@ -1,4 +1,6 @@
 local format = require("./lib/format.luau")
+local controls = require("./lib/controls.luau")
+local controlsView = require("./ui/controls_view.luau")
 
 noctalia.setUpdateInterval(250)
 
@@ -89,6 +91,13 @@ local function render()
     ui.column({ gap = 4, align = "center" }, info),
     ui.column({ gap = 6 }, {
       ui.progress({ progress = progress, fill = "primary", track = "on_surface/0.15", height = 6, radius = 3 }),
+          ui.column({ gap = 6 }, {
+      ui.progress({ ... }),
+      ui.row({ justify = "space_between" }, { ... }),
+    }),
+    controlsView.build(status),
+    ui.row({ gap = 6, align = "center", justify = "center" }, {
+      ...
       ui.row({ justify = "space_between" }, {
         ui.label({ text = format.formatTime(posMs), fontSize = 11, color = "on_surface/0.6" }),
         ui.label({ text = format.formatTime(lenMs), fontSize = 11, color = "on_surface/0.6" }),
@@ -99,6 +108,18 @@ local function render()
       ui.label({ text = status .. " - " .. format.truncate(track.player, 30), fontSize = 11, color = "on_surface/0.6" }),
     }),
   }))
+end
+
+function onPrevious()
+  controls.previous()
+end
+
+function onToggle()
+  controls.toggle()
+end
+
+function onNext()
+  controls.next()
 end
 
 function onOpen()

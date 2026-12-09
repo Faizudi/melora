@@ -17,6 +17,6 @@ entry = "widget.luau"
 id        = "player"
 entry     = "panel.luau"
 width     = 420
-height    = 560
+height    = 640
 placement = "floating"
 position  = "center"
