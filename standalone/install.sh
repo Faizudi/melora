@@ -35,6 +35,7 @@ chmod +x "${REPO_STANDALONE}/melora-standalone"
 ln -sf "${REPO_STANDALONE}/melora-standalone" "${BIN_DIR}/melora-standalone"
 sed "s|^Exec=.*|Exec=${BIN_DIR}/melora-standalone --toggle|" \
   "${REPO_STANDALONE}/melora.desktop" > "${APP_DIR}/dev.faizudi.melora.desktop"
+command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database "$APP_DIR" || true
 
 echo "Installed:"
 echo "  Binary : ${BIN_DIR}/melora-standalone"
