@@ -56,6 +56,15 @@ windowrule = match:class ^(dev\.faizudi\.melora)$, center on
 bind = SUPER, M, exec, melora-standalone --toggle
 ```
 
+### Waybar Integration (Optional)
+
+If you use **Waybar**, you can display the active track on your bar and toggle the Melora floating widget on click:
+
+1. Add `"custom/melora"` to `modules-left`, `modules-center`, or `modules-right` in `~/.config/waybar/config.jsonc`.
+2. Copy the `"custom/melora"` block from [`standalone/waybar.jsonc.example`](standalone/waybar.jsonc.example) into `~/.config/waybar/config.jsonc` (left-click toggles Melora, right-click toggles play/pause, scroll switches tracks).
+3. *(Optional)* Copy the styles from [`standalone/waybar.css.example`](standalone/waybar.css.example) into `~/.config/waybar/style.css`.
+4. Reload Waybar (`killall waybar && waybar &` or your compositor reload keybind).
+
 ### Usage (Standalone)
 
 - `melora-standalone --toggle` — Show/hide the floating widget (single-instance).
@@ -125,6 +134,8 @@ melora/
 │   ├── melora-standalone         Executable launcher
 │   ├── install.sh                Arch Linux / Hyprland installer
 │   ├── hyprland.conf.example     Sample Hyprland windowrule & keybind
+│   ├── waybar.jsonc.example      Optional Waybar custom module config
+│   ├── waybar.css.example        Optional Waybar module styling
 │   └── melora.desktop            XDG desktop entry
 └── melora/                       Noctalia Shell plugin package (id: faizudi/melora)
     ├── plugin.toml               Manifest, entries, and user settings
