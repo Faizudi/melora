@@ -8,7 +8,7 @@ local store = require("./lib/store.luau")
 noctalia.setUpdateInterval(250)
 
 local COVER_SIZE = 192
-local PANEL_CONTENT_WIDTH = 376
+local PANEL_CONTENT_WIDTH = 452
 local lastRenderKey = nil
 
 local choices = store.load()
@@ -349,6 +349,12 @@ end
 
 function onToggle()
   controls.toggle()
+end
+
+function onKey(chord, pressed, repeated)
+  if chord == "space" and pressed and not repeated then
+    controls.toggle()
+  end
 end
 
 function onNext()

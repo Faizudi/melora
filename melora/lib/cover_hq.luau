@@ -45,13 +45,6 @@ function M.upgradeUrl(url)
   return url
 end
 
-local function isBrowserTempArt(url)
-  if type(url) ~= "string" or url == "" then
-    return true
-  end
-  return string.sub(url, 1, 12) == "file:///tmp/" or string.find(url, "%.org%.chromium%.") ~= nil
-end
-
 local function fetchItunesCover(track, cb)
   local firstArtist = (track.artists and track.artists[1]) or track.artist or ""
   local artist = titleclean.artist(firstArtist)
@@ -137,19 +130,14 @@ function M.resolve(track, cb)
     return
   end
 
-  -- For browser /tmp/ thumbnails or missing artUrl, try HQ 600x600 square cover first,
-  -- then fall back to the local /tmp/ file if iTunes has no match.
-  if isBrowserTempArt(track.artUrl) then
-    fetchItunesCover(track, function(hqPath)
-      if hqPath ~= nil then
-        cb(hqPath)
-        return
-      end
-      cover.resolve(track, cb)
-    end)
+  -- If artUrl is completely missing, try iTunes 600x600 artwork as a fallback.
+  if track.artUrl == nil or track.artUrl == "" then
+    fetchItunesCover(track, cb)
     return
   end
 
+  -- Otherwise always preserve the player's own artUrl (e.g. YouTube Music's /tmp/ file)
+  -- so the cover matches the exact track/video being played.
   cover.resolve(track, cb)
 end
 

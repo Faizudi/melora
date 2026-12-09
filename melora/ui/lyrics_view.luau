@@ -2,8 +2,9 @@ local sync = require("../lib/sync.luau")
 
 local M = {}
 
-local WIDTH = 332
-local CARD_WIDTH = 356
+local WIDTH = 380
+local CARD_WIDTH = 416
+local SCROLL_WIDTH = 452
 local MAIN_ALPHA = { 0.65, 0.42, 0.25 }
 local SUB_ALPHA = { 0.5, 0.32, 0.2 }
 local LANG_ORDER = { "id", "en" }
@@ -228,8 +229,8 @@ function M.synced(lines, activeIndex, opts)
     reveal = "line-" .. tostring(activeIndex)
   end
 
-  return ui.scroll({ flexGrow = 1, padding = 10, revealKey = reveal }, {
-    ui.column({ gap = 14, align = "center", padding = 8 }, rows),
+  return ui.scroll({ width = SCROLL_WIDTH, flexGrow = 1, padding = 8, revealKey = reveal }, {
+    ui.column({ gap = 14, align = "center" }, rows),
   })
 end
 
@@ -246,7 +247,7 @@ function M.plain(lines)
       textAlign = "center",
     }))
   end
-  return ui.scroll({ flexGrow = 1, gap = 8, padding = 16 }, rows)
+  return ui.scroll({ width = SCROLL_WIDTH, flexGrow = 1, gap = 8, padding = 16 }, rows)
 end
 
 -- Compact 1-2 line live lyric preview for the Player view.

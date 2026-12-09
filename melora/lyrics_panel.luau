@@ -1,4 +1,5 @@
 local lyricsView = require("./ui/lyrics_view.luau")
+local controls = require("./lib/controls.luau")
 local config = require("./lib/config.luau")
 local store = require("./lib/store.luau")
 
@@ -88,4 +89,10 @@ end)
 
 function onOpen()
   refresh()
+end
+
+function onKey(chord, pressed, repeated)
+  if chord == "space" and pressed and not repeated then
+    controls.toggle()
+  end
 end
