@@ -5,6 +5,7 @@ import gi
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
+gi.require_version("GdkPixbuf", "2.0")
 from gi.repository import Adw, Gdk, GdkPixbuf, Gio, GLib, Gtk, Pango  # noqa: E402
 
 from . import APP_ID, format_util, player as mpris, sync
@@ -83,6 +84,7 @@ class MeloraWindow(Adw.ApplicationWindow):
         self._switch_tab(self.state.active_tab, save=False)
 
         self.service.add_listener(lambda: GLib.idle_add(self._refresh_ui))
+        GLib.idle_add(self._on_tick)
         GLib.timeout_add(250, self._on_tick)
 
     def _on_close_request(self, _win: Gtk.Window) -> bool:

@@ -27,12 +27,19 @@ fi
 mkdir -p "$BIN_DIR" "$APP_DIR"
 chmod +x "${REPO_STANDALONE}/melora-standalone"
 ln -sf "${REPO_STANDALONE}/melora-standalone" "${BIN_DIR}/melora-standalone"
-cp "${REPO_STANDALONE}/melora.desktop" "${APP_DIR}/dev.faizudi.melora.desktop"
+sed "s|^Exec=.*|Exec=${BIN_DIR}/melora-standalone --toggle|" \
+  "${REPO_STANDALONE}/melora.desktop" > "${APP_DIR}/dev.faizudi.melora.desktop"
 
 echo "Installed:"
 echo "  Binary : ${BIN_DIR}/melora-standalone"
 echo "  Desktop: ${APP_DIR}/dev.faizudi.melora.desktop"
 echo ""
-echo "Make sure ~/.local/bin is in your PATH, then add the rules from:"
+if [[ ":${PATH}:" != *":${BIN_DIR}:"* ]]; then
+  echo "NOTE: ${BIN_DIR} is not in your current \$PATH."
+  echo "Add 'export PATH=\"\$HOME/.local/bin:\$PATH\"' to your shell profile,"
+  echo "or use '\$HOME/.local/bin/melora-standalone --toggle' in hyprland.conf."
+  echo ""
+fi
+echo "Next: add the rules from:"
 echo "  ${REPO_STANDALONE}/hyprland.conf.example"
 echo "to your ~/.config/hypr/hyprland.conf"

@@ -53,7 +53,7 @@ windowrule = match:class ^(dev\.faizudi\.melora)$, size 460 620
 windowrule = match:class ^(dev\.faizudi\.melora)$, center on
 
 # Toggle Melora with Super + M
-bind = SUPER, M, exec, melora-standalone --toggle
+bind = SUPER, M, exec, $HOME/.local/bin/melora-standalone --toggle
 ```
 
 ### Waybar Integration (Optional)

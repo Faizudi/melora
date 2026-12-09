@@ -6,7 +6,7 @@
     "max-length": 40,
     "return-type": "json",
     "exec": "playerctl -F metadata --format '{\"text\": \"{{artist}} - {{title}}\", \"tooltip\": \"{{playerName}}: {{status}}\", \"class\": \"{{lc(status)}}\"}' 2>/dev/null || echo '{\"text\": \"\", \"class\": \"stopped\"}'",
-    "on-click": "melora-standalone --toggle",
+    "on-click": "$HOME/.local/bin/melora-standalone --toggle",
     "on-click-right": "playerctl play-pause",
     "on-scroll-up": "playerctl next",
     "on-scroll-down": "playerctl previous"
