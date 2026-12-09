@@ -6,9 +6,11 @@ M.DEFAULTS = {
   showRomaji = false,
   showTranslation = false,
   translationLang = nil,
+  activeTab = "player",
 }
 
 local VALID_LANGS = { id = true, en = true }
+local VALID_TABS = { player = true, lyrics = true }
 
 local function asBool(value, fallback)
   if type(value) == "boolean" then
@@ -27,11 +29,17 @@ function M.normalize(raw)
     lang = raw.translationLang
   end
 
+  local tab = M.DEFAULTS.activeTab
+  if type(raw.activeTab) == "string" and VALID_TABS[raw.activeTab] then
+    tab = raw.activeTab
+  end
+
   return {
     showOriginal = asBool(raw.showOriginal, M.DEFAULTS.showOriginal),
     showRomaji = asBool(raw.showRomaji, M.DEFAULTS.showRomaji),
     showTranslation = asBool(raw.showTranslation, M.DEFAULTS.showTranslation),
     translationLang = lang,
+    activeTab = tab,
   }
 end
 

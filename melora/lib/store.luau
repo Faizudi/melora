@@ -39,6 +39,7 @@ function M.save(choices)
     showRomaji = normalized.showRomaji,
     showTranslation = normalized.showTranslation,
     translationLang = normalized.translationLang,
+    activeTab = normalized.activeTab,
   })
   return noctalia.writeFile(path, encoded)
 end
