@@ -6,12 +6,14 @@ M.DEFAULTS = {
   lyricFontSize = 22,
   preferredLang = "id",
   showCover = true,
+  barCoverStyle = "vinyl",
   barText = "title",
   lyricSource = "local_then_lrclib",
 }
 
 local VALID_LANGS = { id = true, en = true }
-local VALID_BAR_TEXT = { title = true, lyric = true }
+local VALID_BAR_COVER = { icon = true, square = true, vinyl = true }
+local VALID_BAR_TEXT = { title = true, song_title = true, artist = true, lyric = true, none = true }
 local VALID_SOURCES = {
   local_then_lrclib = true,
   lrclib_only = true,
@@ -57,6 +59,7 @@ function M.normalize(raw)
     lyricFontSize = clampInt(raw.lyric_font_size, M.DEFAULTS.lyricFontSize, 14, 36),
     preferredLang = asChoice(raw.preferred_language, VALID_LANGS, M.DEFAULTS.preferredLang),
     showCover = asBool(raw.show_cover, M.DEFAULTS.showCover),
+    barCoverStyle = asChoice(raw.bar_cover_style, VALID_BAR_COVER, M.DEFAULTS.barCoverStyle),
     barText = asChoice(raw.bar_text, VALID_BAR_TEXT, M.DEFAULTS.barText),
     lyricSource = asChoice(raw.lyric_source, VALID_SOURCES, M.DEFAULTS.lyricSource),
   }
@@ -73,6 +76,7 @@ function M.load(getConfig)
     lyric_font_size = getConfig("lyric_font_size"),
     preferred_language = getConfig("preferred_language"),
     show_cover = getConfig("show_cover"),
+    bar_cover_style = getConfig("bar_cover_style"),
     bar_text = getConfig("bar_text"),
     lyric_source = getConfig("lyric_source"),
   })

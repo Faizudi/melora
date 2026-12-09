@@ -1,7 +1,7 @@
 id         = "faizudi/melora"
 name       = "Melora"
 version    = "0.1.0"
-plugin_api = 51
+plugin_api = 52
 author     = "faizudi"
 license    = "MIT"
 
@@ -72,6 +72,25 @@ description_key = "settings.show_cover.description"
 default         = true
 
 [[setting]]
+key             = "bar_cover_style"
+type            = "select"
+label_key       = "settings.bar_cover_style.label"
+description_key = "settings.bar_cover_style.description"
+default         = "vinyl"
+
+[[setting.options]]
+value     = "vinyl"
+label_key = "settings.bar_cover_style.options.vinyl"
+
+[[setting.options]]
+value     = "square"
+label_key = "settings.bar_cover_style.options.square"
+
+[[setting.options]]
+value     = "icon"
+label_key = "settings.bar_cover_style.options.icon"
+
+[[setting]]
 key             = "bar_text"
 type            = "select"
 label_key       = "settings.bar_text.label"
@@ -83,8 +102,20 @@ value     = "title"
 label_key = "settings.bar_text.options.title"
 
 [[setting.options]]
+value     = "song_title"
+label_key = "settings.bar_text.options.song_title"
+
+[[setting.options]]
+value     = "artist"
+label_key = "settings.bar_text.options.artist"
+
+[[setting.options]]
 value     = "lyric"
 label_key = "settings.bar_text.options.lyric"
+
+[[setting.options]]
+value     = "none"
+label_key = "settings.bar_text.options.none"
 
 [[setting]]
 key             = "lyric_source"

@@ -20,12 +20,24 @@
       "label": "Tampilkan sampul album",
       "description": "Tampilkan gambar sampul album di panel pemutar."
     },
+    "bar_cover_style": {
+      "label": "Gaya sampul widget bar",
+      "description": "Pilih tampilan gambar album atau ikon pada widget bar.",
+      "options": {
+        "vinyl": "Album berputar",
+        "square": "Gambar album kotak",
+        "icon": "Ikon play/pause"
+      }
+    },
     "bar_text": {
       "label": "Teks widget bar",
       "description": "Pilih teks yang ditampilkan di widget bar saat lagu diputar.",
       "options": {
         "title": "Artis dan judul",
-        "lyric": "Baris lirik aktif"
+        "song_title": "Judul lagu saja",
+        "artist": "Nama band / artis saja",
+        "lyric": "Baris lirik aktif",
+        "none": "Tanpa teks (sampul / ikon saja)"
       }
     },
     "lyric_source": {

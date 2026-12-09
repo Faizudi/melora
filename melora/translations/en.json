@@ -20,12 +20,24 @@
       "label": "Show album cover",
       "description": "Display album artwork in the player panel."
     },
+    "bar_cover_style": {
+      "label": "Bar widget cover style",
+      "description": "Choose how the album cover or icon appears in the bar widget.",
+      "options": {
+        "vinyl": "Spinning album cover",
+        "square": "Square album cover",
+        "icon": "Play/pause icon"
+      }
+    },
     "bar_text": {
       "label": "Bar widget text",
       "description": "Choose what the bar widget displays while playing.",
       "options": {
         "title": "Artist and title",
-        "lyric": "Current lyric line"
+        "song_title": "Song title only",
+        "artist": "Artist / band name only",
+        "lyric": "Current lyric line",
+        "none": "Cover / icon only (no text)"
       }
     },
     "lyric_source": {

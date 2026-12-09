@@ -1,7 +1,8 @@
 local player = require("./lib/player.luau")
-local cover = require("./lib/cover.luau")
+local cover = require("./lib/cover_hq.luau")
 local lyrics = require("./lib/lyrics.luau")
 local companion = require("./lib/companion.luau")
+local translate = require("./lib/translate.luau")
 local config = require("./lib/config.luau")
 
 noctalia.setUpdateInterval(250)
@@ -40,7 +41,7 @@ local function startLyrics(track, sig)
         noctalia.log(companion.pathHint(track))
       end
 
-      noctalia.state.set("melora.lyrics", {
+      local statePayload = {
         sig = sig,
         status = "found",
         source = l.source,
@@ -50,13 +51,50 @@ local function startLyrics(track, sig)
         romaji = extras.romaji,
         romajiSource = extras.romajiSource,
         translations = extras.translations,
-      })
+      }
+      noctalia.state.set("melora.lyrics", statePayload)
 
       local kind = "plain"
       if l.synced then
         kind = "synced"
       end
       noctalia.log("melora: lyrics <- " .. l.source .. " (" .. kind .. ", " .. #l.lines .. " lines)")
+
+      if not l.instrumental and #l.lines > 0 then
+        local primaryLang = cfg.preferredLang or "id"
+        local secondaryLang = "en"
+        if primaryLang == "en" then
+          secondaryLang = "id"
+        end
+
+        local function fetchLang(lang, nextFn)
+          if statePayload.translations[lang] ~= nil then
+            if nextFn ~= nil then
+              nextFn()
+            end
+            return
+          end
+          translate.fetch(sig, l.lines, lang, function()
+            return sig ~= lastSig
+          end, function(mapped)
+            if sig ~= lastSig then
+              return
+            end
+            if mapped ~= nil then
+              statePayload.translations[lang] = mapped
+              noctalia.state.set("melora.lyrics", statePayload)
+              noctalia.log("melora: translated lyrics (" .. lang .. ")")
+            end
+            if nextFn ~= nil then
+              nextFn()
+            end
+          end)
+        end
+
+        fetchLang(primaryLang, function()
+          fetchLang(secondaryLang, nil)
+        end)
+      end
     else
       noctalia.state.set("melora.lyrics", { sig = sig, status = res.status })
       noctalia.log("melora: lyrics " .. res.status .. " for " .. track.title)

@@ -7,6 +7,7 @@ T.eq(d.lyricOffsetMs, 0, "default offset")
 T.eq(d.lyricFontSize, 22, "default font size")
 T.eq(d.preferredLang, "id", "default language")
 T.eq(d.showCover, true, "default showCover")
+T.eq(d.barCoverStyle, "vinyl", "default barCoverStyle")
 T.eq(d.barText, "title", "default barText")
 T.eq(d.lyricSource, "local_then_lrclib", "default lyricSource")
 
@@ -16,6 +17,7 @@ local c = config.normalize({
   lyric_font_size = 28,
   preferred_language = "en",
   show_cover = false,
+  bar_cover_style = "square",
   bar_text = "lyric",
   lyric_source = "lrclib_only",
 })
@@ -23,7 +25,14 @@ T.eq(c.lyricOffsetMs, -250, "custom offset")
 T.eq(c.lyricFontSize, 28, "custom font size")
 T.eq(c.preferredLang, "en", "custom language")
 T.eq(c.showCover, false, "custom showCover")
+T.eq(c.barCoverStyle, "square", "custom barCoverStyle")
 T.eq(c.barText, "lyric", "custom barText")
+
+-- New barText variants
+T.eq(config.normalize({ bar_text = "artist" }).barText, "artist", "barText artist")
+T.eq(config.normalize({ bar_text = "song_title" }).barText, "song_title", "barText song_title")
+T.eq(config.normalize({ bar_text = "none" }).barText, "none", "barText none")
+T.eq(config.normalize({ bar_cover_style = "invalid" }).barCoverStyle, "vinyl", "invalid barCoverStyle falls back")
 T.eq(c.lyricSource, "lrclib_only", "custom lyricSource")
 
 -- Clamping and invalid values

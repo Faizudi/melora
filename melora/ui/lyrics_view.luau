@@ -1,9 +1,7 @@
-local window = require("../lib/window.luau")
 local sync = require("../lib/sync.luau")
 
 local M = {}
 
-local CONTEXT = 3
 local WIDTH = 356
 local MAIN_ALPHA = { 0.65, 0.42, 0.25 }
 local SUB_ALPHA = { 0.5, 0.32, 0.2 }
@@ -201,7 +199,7 @@ local function entryView(entry, opts)
 
   if active then
     return ui.column({
-      key = "line-" .. entry.index .. "-active",
+      key = "line-" .. entry.index,
       gap = 3,
       padding = 10,
       radius = 12,
@@ -209,21 +207,28 @@ local function entryView(entry, opts)
       align = "center",
     }, labels)
   end
-  return ui.column({ key = "line-" .. entry.index .. "-dim", gap = 2, align = "center" }, labels)
+  return ui.column({ key = "line-" .. entry.index, gap = 2, padding = 4, align = "center" }, labels)
 end
 
--- Synced lyrics: a window of lines around the active one.
+-- Synced lyrics: full scrollable list that smoothly reveals the active line.
 function M.synced(lines, activeIndex, opts)
-  local context = CONTEXT
-  if opts.romaji ~= nil or opts.translation ~= nil then
-    context = 2 -- extra text per line: show fewer lines so everything fits
+  local rows = {}
+  for i, line in ipairs(lines) do
+    table.insert(rows, entryView({
+      index = i,
+      offset = i - activeIndex,
+      text = line.text,
+    }, opts))
   end
 
-  local rows = {}
-  for _, entry in ipairs(window.slice(lines, activeIndex, context)) do
-    table.insert(rows, entryView(entry, opts))
+  local reveal = "line-1"
+  if activeIndex >= 1 and lines[activeIndex] ~= nil then
+    reveal = "line-" .. tostring(activeIndex)
   end
-  return ui.column({ gap = 10, padding = 12, align = "center", justify = "center", flexGrow = 1 }, rows)
+
+  return ui.scroll({ flexGrow = 1, padding = 12, revealKey = reveal }, {
+    ui.column({ gap = 10, align = "center", padding = 4 }, rows),
+  })
 end
 
 -- Unsynced lyrics: a plain scrollable list.

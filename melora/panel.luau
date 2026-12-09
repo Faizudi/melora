@@ -7,7 +7,7 @@ local store = require("./lib/store.luau")
 
 noctalia.setUpdateInterval(250)
 
-local COVER_SIZE = 210
+local COVER_SIZE = 192
 local PANEL_CONTENT_WIDTH = 376
 local lastRenderKey = nil
 
@@ -32,7 +32,7 @@ end
 
 local function coverView(cover, size, radius)
   if cover ~= nil and cover.path ~= nil and cover.path ~= "" then
-    return ui.image({
+    local img = ui.image({
       key = "cover-" .. tostring(size),
       path = cover.path,
       width = size,
@@ -40,6 +40,15 @@ local function coverView(cover, size, radius)
       radius = radius,
       fit = "cover",
     })
+    if size >= 120 then
+      return ui.column({
+        key = "cover-frame-" .. tostring(size),
+        padding = 4,
+        radius = radius + 4,
+        fill = "on_surface/0.06",
+      }, { img })
+    end
+    return img
   end
   return ui.column({
     key = "cover-empty-" .. tostring(size),
