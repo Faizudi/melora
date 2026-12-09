@@ -1,0 +1,41 @@
+{
+  "settings": {
+    "lyric_offset_ms": {
+      "label": "Offset waktu lirik (ms)",
+      "description": "Nilai positif membuat lirik muncul lebih awal; nilai negatif menundanya."
+    },
+    "lyric_font_size": {
+      "label": "Ukuran huruf lirik aktif",
+      "description": "Ukuran huruf dalam piksel untuk baris lirik yang sedang aktif."
+    },
+    "preferred_language": {
+      "label": "Bahasa terjemahan utama",
+      "description": "Bahasa bawaan saat tersedia lebih dari satu file terjemahan.",
+      "options": {
+        "id": "Indonesia (id)",
+        "en": "Inggris (en)"
+      }
+    },
+    "show_cover": {
+      "label": "Tampilkan sampul album",
+      "description": "Tampilkan gambar sampul album di panel pemutar."
+    },
+    "bar_text": {
+      "label": "Teks widget bar",
+      "description": "Pilih teks yang ditampilkan di widget bar saat lagu diputar.",
+      "options": {
+        "title": "Artis dan judul",
+        "lyric": "Baris lirik aktif"
+      }
+    },
+    "lyric_source": {
+      "label": "Sumber lirik",
+      "description": "Pilih tempat Melora mencari lirik.",
+      "options": {
+        "local_then_lrclib": "File .lrc lokal dulu, lalu LRCLIB",
+        "lrclib_only": "LRCLIB saja",
+        "local_only": "File .lrc lokal saja"
+      }
+    }
+  }
+}

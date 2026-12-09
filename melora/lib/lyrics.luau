@@ -4,11 +4,16 @@ local providerLrclib = require("./provider_lrclib.luau")
 
 local M = {}
 
-local PROVIDERS = { providerLocal, providerLrclib }
+local PROVIDERS = {
+  local_then_lrclib = { providerLocal, providerLrclib },
+  lrclib_only = { providerLrclib },
+  local_only = { providerLocal },
+}
 
 -- isStale() -> true when the track changed meanwhile (the result must then be ignored).
 -- done(result) is called once with { status = "found" | "notfound" | "error", lyrics = ... }.
-function M.load(track, isStale, done)
+function M.load(track, isStale, done, sourceMode)
+  local list = PROVIDERS[sourceMode] or PROVIDERS.local_then_lrclib
   local index = 0
   local sawError = false
 
@@ -18,7 +23,7 @@ function M.load(track, isStale, done)
       return
     end
 
-    local provider = PROVIDERS[index]
+    local provider = list[index]
     if provider == nil then
       if sawError then
         done({ status = "error" })

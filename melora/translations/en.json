@@ -1,1 +1,41 @@
-{}
+{
+  "settings": {
+    "lyric_offset_ms": {
+      "label": "Lyric timing offset (ms)",
+      "description": "Positive values make lyrics appear earlier; negative values delay them."
+    },
+    "lyric_font_size": {
+      "label": "Active lyric font size",
+      "description": "Font size in pixels for the active lyric line."
+    },
+    "preferred_language": {
+      "label": "Preferred translation language",
+      "description": "Default language used when multiple translation files exist.",
+      "options": {
+        "id": "Indonesian (id)",
+        "en": "English (en)"
+      }
+    },
+    "show_cover": {
+      "label": "Show album cover",
+      "description": "Display album artwork in the player panel."
+    },
+    "bar_text": {
+      "label": "Bar widget text",
+      "description": "Choose what the bar widget displays while playing.",
+      "options": {
+        "title": "Artist and title",
+        "lyric": "Current lyric line"
+      }
+    },
+    "lyric_source": {
+      "label": "Lyric source",
+      "description": "Select where Melora looks for lyrics.",
+      "options": {
+        "local_then_lrclib": "Local .lrc first, then LRCLIB",
+        "lrclib_only": "LRCLIB only",
+        "local_only": "Local .lrc only"
+      }
+    }
+  }
+}

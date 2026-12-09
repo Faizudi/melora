@@ -1,13 +1,25 @@
 local sync = require("./lib/sync.luau")
 local lyricsView = require("./ui/lyrics_view.luau")
+local config = require("./lib/config.luau")
+local store = require("./lib/store.luau")
 
 local lastKey = nil
 
--- View choices (kept until the panel script reloads; saved to disk on day 11).
-local showOriginal = true
-local showRomaji = false
-local showTranslation = false
-local translationLang = nil
+-- View choices persisted in pluginDataDir()/state.json.
+local choices = store.load()
+local showOriginal = choices.showOriginal
+local showRomaji = choices.showRomaji
+local showTranslation = choices.showTranslation
+local translationLang = choices.translationLang
+
+local function saveChoices()
+  store.save({
+    showOriginal = showOriginal,
+    showRomaji = showRomaji,
+    showTranslation = showTranslation,
+    translationLang = translationLang,
+  })
+end
 
 local LANG_ORDER = { "id", "en" }
 
@@ -23,9 +35,10 @@ local function availableLangs(lyrics)
   return langs
 end
 
-local function activeLang(langs)
+local function activeLang(langs, preferredLang)
+  local target = translationLang or preferredLang
   for _, lang in ipairs(langs) do
-    if lang == translationLang then
+    if lang == target then
       return lang
     end
   end
@@ -44,7 +57,7 @@ local function effective(lyrics, langs)
   return original, romaji, translation
 end
 
-local function toolbar(lyrics, langs, original, romaji, translation)
+local function toolbar(lyrics, langs, original, lang)
   local function variantFor(active)
     if active then
       return "primary"
@@ -76,10 +89,10 @@ local function toolbar(lyrics, langs, original, romaji, translation)
     }),
   }
 
-  if translation and #langs > 1 then
+  if showTranslation and #langs > 1 then
     table.insert(buttons, ui.button({
       key = "btn-lang",
-      text = string.upper(activeLang(langs)),
+      text = string.upper(lang),
       variant = "outline",
       controlSize = "sm",
       tooltip = "Switch translation language",
@@ -149,19 +162,21 @@ local function render()
       return lyricsView.plain(lyrics.lines)
     end)
   else
+    local cfg = config.load(noctalia.getConfig)
     local langs = availableLangs(lyrics)
-    local lang = activeLang(langs)
+    local lang = activeLang(langs, cfg.preferredLang)
     local original, romaji, translation = effective(lyrics, langs)
 
     local posMs = math.floor(player.positionMs or 0)
-    local index = sync.at(lyrics.lines, posMs, 0, track.lengthMs)
+    local index = sync.at(lyrics.lines, posMs, cfg.lyricOffsetMs, track.lengthMs)
 
     local key = table.concat({
-      base, "synced", tostring(index), tostring(original), tostring(romaji), tostring(translation), tostring(lang),
+      base, "synced", tostring(index), tostring(original), tostring(romaji), tostring(translation),
+      tostring(showRomaji), tostring(showTranslation), tostring(lang), tostring(cfg.lyricFontSize),
     }, "|")
 
     show(key, function()
-      local opts = { original = original }
+      local opts = { original = original, fontSize = cfg.lyricFontSize }
       if romaji then
         opts.romaji = lyrics.romaji
       end
@@ -170,7 +185,7 @@ local function render()
       end
 
       return ui.column({ flexGrow = 1 }, {
-        toolbar(lyrics, langs, original, romaji, translation),
+        toolbar(lyrics, langs, original, lang),
         lyricsView.synced(lyrics.lines, index, opts),
         footer(lyrics, romaji, langs),
       })
@@ -185,16 +200,19 @@ end
 
 function onToggleOriginal()
   showOriginal = not showOriginal
+  saveChoices()
   refresh()
 end
 
 function onToggleRomaji()
   showRomaji = not showRomaji
+  saveChoices()
   refresh()
 end
 
 function onToggleTranslation()
   showTranslation = not showTranslation
+  saveChoices()
   refresh()
 end
 
@@ -203,13 +221,15 @@ function onCycleLang()
   if #langs < 2 then
     return
   end
-  local current = activeLang(langs)
+  local cfg = config.load(noctalia.getConfig)
+  local current = activeLang(langs, cfg.preferredLang)
   for i, lang in ipairs(langs) do
     if lang == current then
       translationLang = langs[(i % #langs) + 1]
       break
     end
   end
+  saveChoices()
   refresh()
 end
 

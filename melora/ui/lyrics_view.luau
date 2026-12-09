@@ -22,11 +22,15 @@ function M.message(glyph, title, subtitle)
   })
 end
 
--- opts = { original = bool, romaji = array or nil, translation = array or nil }
+-- opts = { original = bool, romaji = array or nil, translation = array or nil, fontSize = number or nil }
 -- romaji and translation are arrays with one string per lyric line.
 local function entryView(entry, opts)
   local active = entry.offset == 0
   local distance = math.abs(entry.offset)
+  local activeSize = opts.fontSize or 22
+  local dimSize = math.max(12, math.floor(activeSize * 0.68))
+  local subActiveSize = math.max(11, math.floor(activeSize * 0.64))
+  local subDimSize = math.max(10, math.floor(activeSize * 0.55))
 
   local text = entry.text
   if text == "" then
@@ -66,20 +70,20 @@ local function entryView(entry, opts)
 
     if i == 1 then
       if active then
-        props.fontSize = 22
+        props.fontSize = activeSize
         props.fontWeight = "bold"
         props.color = "primary"
         props.maxLines = 3
       else
-        props.fontSize = 15
+        props.fontSize = dimSize
         props.color = "on_surface/" .. tostring(alphaFor(MAIN_ALPHA, distance))
       end
     else
       if active then
-        props.fontSize = 14
+        props.fontSize = subActiveSize
         props.color = "on_surface/0.85"
       else
-        props.fontSize = 12
+        props.fontSize = subDimSize
         props.color = "on_surface/" .. tostring(alphaFor(SUB_ALPHA, distance))
       end
     end

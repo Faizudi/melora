@@ -2,6 +2,7 @@ local player = require("./lib/player.luau")
 local cover = require("./lib/cover.luau")
 local lyrics = require("./lib/lyrics.luau")
 local companion = require("./lib/companion.luau")
+local config = require("./lib/config.luau")
 
 noctalia.setUpdateInterval(250)
 
@@ -9,10 +10,21 @@ noctalia.setUpdateInterval(250)
 -- so skipping through many tracks does not fire a request for each one.
 local LYRICS_DEBOUNCE_MS = 400
 
+local cfg = config.load(noctalia.getConfig)
 local lastSig = nil
 local lastStatus = nil
 local lastPosMs = nil
 local pending = nil -- { track, sig, since } waiting for the debounce
+
+function onConfigChanged()
+  local prevSource = cfg.lyricSource
+  cfg = config.load(noctalia.getConfig)
+  noctalia.state.set("melora.config", cfg)
+  if cfg.lyricSource ~= prevSource then
+    -- Force a fresh lyrics lookup on the next tick when the source order changes.
+    lastSig = nil
+  end
+end
 
 local function startLyrics(track, sig)
   lyrics.load(track, function()
@@ -49,7 +61,7 @@ local function startLyrics(track, sig)
       noctalia.state.set("melora.lyrics", { sig = sig, status = res.status })
       noctalia.log("melora: lyrics " .. res.status .. " for " .. track.title)
     end
-  end)
+  end, cfg.lyricSource)
 end
 
 function update()

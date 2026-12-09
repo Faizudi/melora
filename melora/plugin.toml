@@ -28,3 +28,79 @@ width     = 460
 height    = 560
 placement = "floating"
 position  = "center"
+
+[[setting]]
+key             = "lyric_offset_ms"
+type            = "int"
+label_key       = "settings.lyric_offset_ms.label"
+description_key = "settings.lyric_offset_ms.description"
+default         = 0
+min             = -5000
+max             = 5000
+step            = 50
+
+[[setting]]
+key             = "lyric_font_size"
+type            = "int"
+label_key       = "settings.lyric_font_size.label"
+description_key = "settings.lyric_font_size.description"
+default         = 22
+min             = 14
+max             = 36
+step            = 1
+
+[[setting]]
+key             = "preferred_language"
+type            = "select"
+label_key       = "settings.preferred_language.label"
+description_key = "settings.preferred_language.description"
+default         = "id"
+
+[[setting.options]]
+value     = "id"
+label_key = "settings.preferred_language.options.id"
+
+[[setting.options]]
+value     = "en"
+label_key = "settings.preferred_language.options.en"
+
+[[setting]]
+key             = "show_cover"
+type            = "bool"
+label_key       = "settings.show_cover.label"
+description_key = "settings.show_cover.description"
+default         = true
+
+[[setting]]
+key             = "bar_text"
+type            = "select"
+label_key       = "settings.bar_text.label"
+description_key = "settings.bar_text.description"
+default         = "title"
+
+[[setting.options]]
+value     = "title"
+label_key = "settings.bar_text.options.title"
+
+[[setting.options]]
+value     = "lyric"
+label_key = "settings.bar_text.options.lyric"
+
+[[setting]]
+key             = "lyric_source"
+type            = "select"
+label_key       = "settings.lyric_source.label"
+description_key = "settings.lyric_source.description"
+default         = "local_then_lrclib"
+
+[[setting.options]]
+value     = "local_then_lrclib"
+label_key = "settings.lyric_source.options.local_then_lrclib"
+
+[[setting.options]]
+value     = "lrclib_only"
+label_key = "settings.lyric_source.options.lrclib_only"
+
+[[setting.options]]
+value     = "local_only"
+label_key = "settings.lyric_source.options.local_only"

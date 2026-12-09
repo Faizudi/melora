@@ -1,6 +1,7 @@
 local format = require("./lib/format.luau")
 local controls = require("./lib/controls.luau")
 local controlsView = require("./ui/controls_view.luau")
+local config = require("./lib/config.luau")
 
 noctalia.setUpdateInterval(250)
 
@@ -54,13 +55,17 @@ local function render()
     return
   end
 
+  local cfg = config.load(noctalia.getConfig)
   local posMs = math.floor(player.positionMs or 0)
   local lenMs = track.lengthMs or 0
   local seconds = math.floor(posMs / 1000)
   local coverPath = (cover and cover.path) or ""
 
   -- Re-render only when something visible changed (at most once per second).
-  local key = table.concat({ track.title, track.artist, track.album, status, coverPath, tostring(seconds), tostring(lenMs) }, "|")
+  local key = table.concat({
+    track.title, track.artist, track.album, status, coverPath,
+    tostring(seconds), tostring(lenMs), tostring(cfg.showCover),
+  }, "|")
   if key == lastRenderKey then
     return
   end
@@ -86,22 +91,25 @@ local function render()
     statusGlyph = "player-play"
   end
 
-  panel.render(ui.column({ gap = 16, padding = 20, align = "center" }, {
-    coverView(cover),
-    ui.column({ gap = 4, align = "center" }, info),
-    ui.column({ gap = 6 }, {
-      ui.progress({ progress = progress, fill = "primary", track = "on_surface/0.15", height = 6, radius = 3 }),
-      ui.row({ justify = "space_between" }, {
-        ui.label({ text = format.formatTime(posMs), fontSize = 11, color = "on_surface/0.6" }),
-        ui.label({ text = format.formatTime(lenMs), fontSize = 11, color = "on_surface/0.6" }),
-      }),
-    }),
-    controlsView.build(status),
-    ui.row({ gap = 6, align = "center", justify = "center" }, {
-      ui.glyph({ name = statusGlyph, size = 14, color = "primary" }),
-      ui.label({ text = status .. " - " .. format.truncate(track.player, 30), fontSize = 11, color = "on_surface/0.6" }),
+  local children = {}
+  if cfg.showCover then
+    table.insert(children, coverView(cover))
+  end
+  table.insert(children, ui.column({ gap = 4, align = "center" }, info))
+  table.insert(children, ui.column({ gap = 6 }, {
+    ui.progress({ progress = progress, fill = "primary", track = "on_surface/0.15", height = 6, radius = 3 }),
+    ui.row({ justify = "space_between" }, {
+      ui.label({ text = format.formatTime(posMs), fontSize = 11, color = "on_surface/0.6" }),
+      ui.label({ text = format.formatTime(lenMs), fontSize = 11, color = "on_surface/0.6" }),
     }),
   }))
+  table.insert(children, controlsView.build(status))
+  table.insert(children, ui.row({ gap = 6, align = "center", justify = "center" }, {
+    ui.glyph({ name = statusGlyph, size = 14, color = "primary" }),
+    ui.label({ text = status .. " - " .. format.truncate(track.player, 30), fontSize = 11, color = "on_surface/0.6" }),
+  }))
+
+  panel.render(ui.column({ gap = 16, padding = 20, align = "center" }, children))
 end
 
 function onPrevious()
