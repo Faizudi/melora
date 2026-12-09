@@ -1,3 +1,4 @@
+local cover = require("./lib/cover.luau")
 local player = require("./lib/player.luau")
 
 noctalia.setUpdateInterval(500)
@@ -25,7 +26,17 @@ function update()
   if sig ~= lastSig then
     lastSig = sig
     noctalia.state.set("melora.track", track)
+    noctalia.state.set("melora.cover", { sig = sig, path = "" })
     noctalia.log("melora: track -> " .. track.artist .. " - " .. track.title)
+
+    cover.resolve(track, function(path)
+      -- Ignore the result if the track changed again in the meantime.
+      if sig ~= lastSig then
+        return
+      end
+      noctalia.state.set("melora.cover", { sig = sig, path = path or "" })
+      noctalia.log("melora: cover -> " .. tostring(path))
+    end)
   end
 
   -- Status changed
