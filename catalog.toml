@@ -1,0 +1,10 @@
+[[plugin]]
+id          = "faizudi/melora"
+name        = "Melora"
+version     = "0.1.0"
+author      = "faizudi"
+license     = "MIT"
+icon        = "music"
+description = "Music player and synced lyrics for Noctalia."
+deprecated  = false
+plugin_api  = 51
