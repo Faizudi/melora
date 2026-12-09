@@ -40,7 +40,7 @@ function M.normalize(p)
   }
 end
 
--- Tanda pengenal lagu, dipakai untuk mendeteksi pergantian lagu
+-- Track fingerprint, used to detect track changes
 function M.signature(track)
   return track.player .. "|" .. track.trackId .. "|" .. track.title .. "|" .. track.artist .. "|" .. tostring(track.lengthMs)
 end

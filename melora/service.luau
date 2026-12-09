@@ -8,7 +8,7 @@ local lastStatus = nil
 function update()
   local track = player.normalize(noctalia.mediaPlayer())
 
-  -- Tidak ada pemutar aktif
+  -- No active player
   if track == nil then
     if lastSig ~= "none" then
       lastSig = "none"
@@ -20,7 +20,7 @@ function update()
     return
   end
 
-  -- Ganti lagu atau ganti pemutar
+  -- Track or player changed
   local sig = player.signature(track)
   if sig ~= lastSig then
     lastSig = sig
@@ -28,7 +28,7 @@ function update()
     noctalia.log("melora: track -> " .. track.artist .. " - " .. track.title)
   end
 
-  -- Ganti status
+  -- Status changed
   local status = noctalia.mediaPlayer().status
   if status ~= lastStatus then
     lastStatus = status

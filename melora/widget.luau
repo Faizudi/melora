@@ -8,7 +8,7 @@ function update()
   local track = noctalia.state.get("melora.track")
   local status = noctalia.state.get("melora.status")
 
-  -- Tidak ada pemutar
+  -- No player
   if track == nil or track.active ~= true then
     barWidget.setGlyph("music-off")
     barWidget.setText("")

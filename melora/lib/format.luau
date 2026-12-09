@@ -1,6 +1,6 @@
 local M = {}
 
--- ms -> "3:02" atau "1:02:05"
+-- ms -> "3:02" or "1:02:05"
 function M.formatTime(ms)
   if type(ms) ~= "number" or ms < 0 then
     return "0:00"
@@ -15,7 +15,7 @@ function M.formatTime(ms)
   return string.format("%d:%02d", m, s)
 end
 
--- "file:///music/Lagu%20Ku.flac" -> "Lagu Ku"
+-- "file:///music/My%20Song.flac" -> "My Song"
 function M.titleFromUrl(url, decode)
   if type(url) ~= "string" or url == "" then
     return nil
@@ -34,7 +34,7 @@ function M.titleFromUrl(url, decode)
   return name
 end
 
--- Potong teks berdasarkan jumlah KARAKTER (aman untuk huruf Jepang)
+-- Truncate by number of CHARACTERS (safe for Japanese text)
 function M.truncate(s, maxChars)
   local n = utf8.len(s)
   if n == nil or n <= maxChars then
