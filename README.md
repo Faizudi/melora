@@ -4,14 +4,14 @@ Music player and synced lyrics for [Noctalia Shell](https://noctalia.dev) v5, wr
 
 Melora is a native Noctalia plugin for Linux desktops (developed on CachyOS + Hyprland). It reads the active MPRIS player through Noctalia's own plugin API, shows a player panel that follows your theme, and displays time-synced lyrics with optional romaji and translation views.
 
-> **Status: work in progress** (day 4 of a 14-day build). Items marked `[x]` work today; the rest are planned. See [docs/PLAN.md](docs/PLAN.md).
+> **Status: work in progress** (day 7 of a 14-day build). Items marked `[x]` work today; the rest are planned. See [docs/PLAN.md](docs/PLAN.md).
 
 ## Features
 
 - [x] Track info from any MPRIS player (title, artist, album, cover art, length, position, status)
 - [x] Bar widget with play/pause state and "Artist - Title"
-- [ ] Player panel: cover art, progress bar, status (follows the Noctalia theme)
-- [ ] Playback controls: previous, play/pause, next
+- [x] Player panel: cover art, progress bar, status (follows the Noctalia theme)
+- [x] Playback controls: previous, play/pause, next
 - [ ] Synced lyrics (`.lrc`) with the current line highlighted, previous and next lines visible
 - [ ] Lyric sources: local `.lrc` files and [LRCLIB](https://lrclib.net)
 - [ ] Romaji and translation (English / Indonesian) views for Japanese songs
