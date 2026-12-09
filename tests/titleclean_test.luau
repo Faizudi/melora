@@ -1,0 +1,21 @@
+local t = require("./helper")
+local clean = require("../melora/lib/titleclean")
+
+t.eq(clean.title("Song (Remastered 2011)"), "Song", "title: remaster group")
+t.eq(clean.title("Song - 2011 Remaster"), "Song", "title: remaster suffix")
+t.eq(clean.title("Song [Official Video]"), "Song", "title: official video")
+t.eq(clean.title("Song (feat. Someone)"), "Song", "title: feat in brackets")
+t.eq(clean.title("Song feat. Someone"), "Song", "title: feat suffix")
+t.eq(clean.title("Fat Cat"), "Fat Cat", "title: 'Fat' is not 'ft.'")
+t.eq(clean.title("Song (Acoustic)"), "Song (Acoustic)", "title: keeps meaningful brackets")
+t.eq(clean.title("こんにちは (Official Video)"), "こんにちは", "title: Japanese with noise")
+t.eq(clean.title("  Spaced   Out  "), "Spaced Out", "title: whitespace")
+t.eq(clean.title(nil), "", "title: nil")
+t.eq(clean.title(""), "", "title: empty")
+
+t.eq(clean.artist("Artist - Topic"), "Artist", "artist: topic suffix")
+t.eq(clean.artist("ArtistVEVO"), "Artist", "artist: vevo suffix")
+t.eq(clean.artist("A feat. B"), "A", "artist: feat")
+t.eq(clean.artist("kessoku band"), "kessoku band", "artist: unchanged")
+
+t.finish()

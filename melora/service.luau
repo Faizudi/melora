@@ -1,21 +1,57 @@
-local cover = require("./lib/cover.luau")
 local player = require("./lib/player.luau")
+local cover = require("./lib/cover.luau")
+local lyrics = require("./lib/lyrics.luau")
 
 noctalia.setUpdateInterval(500)
 
+-- Wait until the track has been stable for a moment before querying lyrics,
+-- so skipping through many tracks does not fire a request for each one.
+local LYRICS_DEBOUNCE_MS = 400
+
 local lastSig = nil
 local lastStatus = nil
+local pending = nil -- { track, sig, since } waiting for the debounce
+
+local function startLyrics(track, sig)
+  lyrics.load(track, function()
+    return sig ~= lastSig
+  end, function(res)
+    if res.status == "found" then
+      local l = res.lyrics
+      noctalia.state.set("melora.lyrics", {
+        sig = sig,
+        status = "found",
+        source = l.source,
+        synced = l.synced,
+        instrumental = l.instrumental,
+        lines = l.lines,
+      })
+      local kind = "plain"
+      if l.synced then
+        kind = "synced"
+      end
+      noctalia.log("melora: lyrics <- " .. l.source .. " (" .. kind .. ", " .. #l.lines .. " lines)")
+    else
+      noctalia.state.set("melora.lyrics", { sig = sig, status = res.status })
+      noctalia.log("melora: lyrics " .. res.status .. " for " .. track.title)
+    end
+  end)
+end
 
 function update()
-  local track = player.normalize(noctalia.mediaPlayer())
+  local raw = noctalia.mediaPlayer()
+  local track = player.normalize(raw)
 
   -- No active player
   if track == nil then
     if lastSig ~= "none" then
       lastSig = "none"
       lastStatus = nil
+      pending = nil
       noctalia.state.set("melora.track", { active = false })
       noctalia.state.set("melora.status", "Stopped")
+      noctalia.state.set("melora.cover", { sig = "none", path = "" })
+      noctalia.state.set("melora.lyrics", { sig = "none", status = "none" })
       noctalia.log("melora: no active player")
     end
     return
@@ -27,6 +63,8 @@ function update()
     lastSig = sig
     noctalia.state.set("melora.track", track)
     noctalia.state.set("melora.cover", { sig = sig, path = "" })
+    noctalia.state.set("melora.lyrics", { sig = sig, status = "loading" })
+    pending = { track = track, sig = sig, since = noctalia.nowMs() }
     noctalia.log("melora: track -> " .. track.artist .. " - " .. track.title)
 
     cover.resolve(track, function(path)
@@ -39,11 +77,17 @@ function update()
     end)
   end
 
+  -- Start the lyrics lookup once the track has been stable long enough.
+  if pending ~= nil and pending.sig == lastSig and noctalia.nowMs() - pending.since >= LYRICS_DEBOUNCE_MS then
+    local p = pending
+    pending = nil
+    startLyrics(p.track, p.sig)
+  end
+
   -- Status changed
-  local status = noctalia.mediaPlayer().status
-  if status ~= lastStatus then
-    lastStatus = status
-    noctalia.state.set("melora.status", status)
-    noctalia.log("melora: status -> " .. tostring(status))
+  if raw.status ~= lastStatus then
+    lastStatus = raw.status
+    noctalia.state.set("melora.status", raw.status)
+    noctalia.log("melora: status -> " .. tostring(raw.status))
   end
 end
